@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="32" fill="#141419"/>
+  <circle cx="120" cy="70" r="95" fill="#38bdf8" fill-opacity="0.2"/>
+  <circle cx="120" cy="92" r="38" fill="#272730" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M52 212 C52 162 188 162 188 212" fill="#272730" stroke="#38bdf8" stroke-width="3"/>
+  <text x="120" y="102" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="28" fill="#ffffff">AM</text>
+</svg>

@@ -1,0 +1,361 @@
+/* Development-Only Responsive Device Preview Toolbar & Realistic Smartphone/Tablet Simulator */
+
+.dev-preview-bar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  height: 50px;
+  background: #0c0c10;
+  border-bottom: 1px solid rgba(255, 85, 0, 0.38);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  color: #ffffff;
+}
+
+.dev-preview-bar.hidden {
+  display: none !important;
+}
+
+/* Hide dev preview bar on actual narrow phones/tablets and inside preview iframe */
+@media (max-width: 1023px) {
+  .dev-preview-bar,
+  .dev-preview-stage,
+  .dev-preview-reopen {
+    display: none !important;
+  }
+}
+
+.dev-bar-left,
+.dev-bar-center,
+.dev-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dev-pill-badge {
+  background: rgba(255, 85, 0, 0.16);
+  color: #ff6b1f;
+  border: 1px solid rgba(255, 85, 0, 0.45);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dev-mode-group {
+  display: inline-flex;
+  background: #16161d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.dev-mode-btn {
+  border: none;
+  background: transparent;
+  color: #a1a1aa;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.dev-mode-btn:hover {
+  color: #ffffff;
+}
+
+.dev-mode-btn.active {
+  background: #ff5500;
+  color: #ffffff;
+}
+
+.dev-size-select {
+  background: #16161d;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dev-dim-readout {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #d4d4d8;
+  background: #181820;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dev-tool-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #16161d;
+  color: #e4e4e7;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dev-tool-btn:hover {
+  border-color: #ff5500;
+  color: #ffffff;
+}
+
+/* Floating Reopen Pill if user minimizes bar */
+.dev-preview-reopen {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 120;
+  background: #141419;
+  color: #ffffff;
+  border: 1px solid #ff5500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Simulator Stage */
+.dev-preview-stage {
+  position: fixed;
+  top: 50px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 85, 0, 0.12), transparent 55%),
+    #060608;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.dev-preview-stage.hidden {
+  display: none !important;
+}
+
+.device-scale-wrap {
+  transform-origin: center center;
+  transition: transform 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Realistic Smartphone Frame */
+.device-chassis {
+  background: linear-gradient(145deg, #27272e, #121216);
+  box-shadow:
+    0 32px 90px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  padding: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.device-chassis.kind-mobile {
+  border-radius: 48px;
+}
+
+.device-chassis.kind-tablet {
+  border-radius: 30px;
+  padding: 16px;
+}
+
+.device-chassis.kind-desktop {
+  border-radius: 18px;
+  padding: 10px;
+}
+
+/* Side Hardware Buttons on Phone */
+.device-chassis.kind-mobile::before {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 150px;
+  width: 3px;
+  height: 64px;
+  background: #3f3f46;
+  border-radius: 0 3px 3px 0;
+}
+
+.device-chassis.kind-mobile::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 120px;
+  width: 3px;
+  height: 92px;
+  background: #3f3f46;
+  border-radius: 3px 0 0 3px;
+}
+
+.device-screen {
+  background: #09090b;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.device-chassis.kind-mobile .device-screen {
+  border-radius: 36px;
+}
+
+.device-chassis.kind-tablet .device-screen {
+  border-radius: 18px;
+}
+
+.device-chassis.kind-desktop .device-screen {
+  border-radius: 10px;
+}
+
+/* Realistic Mobile Status Bar */
+.mobile-status-bar {
+  height: 34px;
+  background: #0b0b0f;
+  color: #ffffff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  position: relative;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 20px;
+  border-radius: 999px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+}
+
+/* Mobile Chrome Browser Bar */
+.mobile-browser-bar {
+  height: 40px;
+  background: #14141a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mob-url-pill {
+  flex: 1;
+  background: #1e1e26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  color: #d4d4d8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mob-chrome-btn {
+  border: none;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mob-chrome-btn:hover {
+  color: #ff5500;
+}
+
+.device-iframe {
+  border: none;
+  display: block;
+  background: #09090b;
+}
+
+.device-home-bar-wrap {
+  height: 20px;
+  background: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.device-home-bar {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+/* Adjust workspace top sticky offset when Dev Bar is visible */
+body.dev-bar-active .sidebar {
+  top: 50px;
+}
+
+body.dev-bar-active .app-topbar {
+  top: 50px;
+}
+
+body.dev-bar-active .notif-popover {
+  top: 118px;
+}
+
+@media (max-width: 1023px) {
+  body.dev-bar-active .sidebar,
+  body.dev-bar-active .app-topbar {
+    top: 0;
+  }
+}

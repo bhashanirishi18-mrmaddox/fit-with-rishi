@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6a1a"/>
+      <stop offset="100%" stop-color="#ff5500"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <rect x="6" y="6" width="180" height="180" rx="37" fill="none" stroke="#ff5500" stroke-opacity="0.32" stroke-width="2"/>
+  <g transform="translate(32, 54)" fill="url(#orange)">
+    <rect x="0" y="20" width="14" height="44" rx="5"/>
+    <rect x="18" y="10" width="16" height="64" rx="6"/>
+    <rect x="34" y="36" width="60" height="12" rx="4"/>
+    <rect x="94" y="10" width="16" height="64" rx="6"/>
+    <rect x="114" y="20" width="14" height="44" rx="5"/>
+  </g>
+  <text x="96" y="154" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="22" letter-spacing="3" fill="#ffffff">FWR GYM</text>
+</svg>

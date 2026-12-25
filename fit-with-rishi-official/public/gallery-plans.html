@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gallery & Plans — Fit With Rishi</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0b0b0d;color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 60px}
+h1{font-size:clamp(28px,5vw,44px)} h2{margin-top:44px}
+.accent{color:#ff5500}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#17171c;border:1px solid #2a2a33;border-radius:14px;overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover;display:block;cursor:pointer}
+.card .pad{padding:12px}.price{font-size:26px;font-weight:900;color:#ff5500}
+.btn{display:inline-block;background:#ff5500;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:10px}
+.muted{color:#aaa} dialog{background:#111;border:none;border-radius:14px;max-width:92vw}
+dialog img{max-width:88vw;max-height:82vh}
+</style></head><body><div class="wrap">
+<h1>Fit With <span class="accent">Rishi</span> — Gallery & Plans</h1>
+<p class="muted" id="tagline"></p>
+<h2>Workout Gallery</h2><div class="grid" id="workout"></div>
+<h2>Club Gallery</h2><div class="grid" id="club"></div>
+<h2>Membership Plans</h2><div class="grid" id="plans"></div>
+<h2>Personal Training</h2><div class="grid" id="pt"></div>
+<h2>Coaches</h2><div class="grid" id="trainers"></div>
+<p class="muted" id="footer" style="margin-top:40px"></p>
+</div><dialog id="dlg"><img id="dlgImg" alt=""/></dialog>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const photos=[['workout-squat.jpg','Squats'],['workout-deadlift.jpg','Deadlift'],['workout-bench.jpg','Bench Press'],['workout-dumbbell.jpg','Dumbbells'],['workout-cable.jpg','Cable Training'],['workout-cardio.jpg','Cardio'],['workout-rowing.jpg','Rowing'],['workout-ropes.jpg','Battle Ropes'],['workout-kettlebell.jpg','Kettlebell'],['workout-pt.jpg','Personal Training'],['workout-yoga.jpg','Stretching']];
+const dlg=document.getElementById('dlg');
+document.addEventListener('click',e=>{if(e.target.tagName==='IMG'&&e.target.closest('.card')){dlgImg.src=e.target.src;dlg.showModal();}});
+dlg.onclick=()=>dlg.close();
+workout.innerHTML=photos.map(([f,t])=>`<div class="card"><img src="./assets/images/${f}" alt="${t}"><div class="pad"><strong>${t}</strong></div></div>`).join('');
+fetch('/api/public').then(r=>r.json()).then(pub=>{
+ const s=pub.gym_settings||{}; tagline.textContent=s.tagline||'';
+ const wa=s.whatsappNumber?('https://wa.me/'+String(s.whatsappNumber).replace(/\D/g,'')):'#';
+ club.innerHTML=(pub.gallery||[]).map(g=>`<div class="card"><img src="${esc(g.url)}" alt="${esc(g.title)}"><div class="pad"><strong>${esc(g.title||g.category)}</strong><div class="muted">${esc(g.caption||'')}</div></div></div>`).join('')||'<p class="muted">Gallery jald aa rahi hai.</p>';
+ plans.innerHTML=(pub.membership_plans||[]).map(p=>`<div class="card"><div class="pad"><strong>${esc(p.name)}</strong><div class="price">${inr(p.price)}</div><div class="muted">${p.months} month(s) · ${inr(Math.round(p.price/Math.max(1,p.months)))}/mo</div><div>${(p.features||[]).map(esc).join('<br>')}</div><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp par Join Karo</a></div></div>`).join('')||'<p class="muted">Plans jald update honge.</p>';
+ pt.innerHTML=(pub.pt_packages||[]).map(p=>`<div class="card"><div class="pad"><strong>${esc(p.name)}</strong><div class="muted">${esc(p.description||'')}</div><div>${p.sessions||''} sessions · ${p.months||''} month(s)</div></div></div>`).join('');
+ trainers.innerHTML=(pub.trainers||[]).map(t=>`<div class="card"><div class="pad"><strong>${esc(t.name)}</strong><div class="muted">${(t.specializations||[]).map(esc).join(' · ')}</div><div class="price" style="font-size:18px">PT ${inr(t.monthlyPtFee)}/mo</div></div></div>`).join('');
+ footer.textContent=[s.address,s.timings,s.email].filter(Boolean).join(' · ');
+}).catch(()=>{plans.innerHTML='<p class="muted">Plans load nahi hue, page refresh karo.</p>';});
+</script></body></html>

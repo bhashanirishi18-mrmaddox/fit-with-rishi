@@ -1,0 +1,8 @@
+{
+  "name": "fit-with-rishi",
+  "version": "1.0.0",
+  "description": "Fit With Rishi — official gym website (banner-free, self-hosted)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

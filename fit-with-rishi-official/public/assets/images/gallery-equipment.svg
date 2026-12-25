@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#0c0c10"/>
+  <circle cx="480" cy="240" r="240" fill="#ff5500" fill-opacity="0.16"/>
+  <rect x="0" y="430" width="960" height="170" fill="#131319"/>
+  <!-- Cable Crossover Machine -->
+  <g stroke="#ffffff" stroke-opacity="0.25" stroke-width="2.5" fill="#1c1c24">
+    <rect x="200" y="110" width="24" height="320" rx="4"/>
+    <rect x="736" y="110" width="24" height="320" rx="4"/>
+    <rect x="200" y="106" width="560" height="20" rx="5"/>
+    <!-- Weight Stacks -->
+    <rect x="172" y="190" width="52" height="170" rx="6" fill="#272730"/>
+    <rect x="736" y="190" width="52" height="170" rx="6" fill="#272730"/>
+  </g>
+  <g stroke="#ff5500" stroke-width="3">
+    <line x1="224" y1="150" x2="380" y2="290"/>
+    <line x1="736" y1="150" x2="580" y2="290"/>
+  </g>
+  <circle cx="380" cy="295" r="10" fill="#ff5500"/>
+  <circle cx="580" cy="295" r="10" fill="#ff5500"/>
+  <text x="48" y="545" font-family="system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">MODERN GYM EQUIPMENT</text>
+  <text x="48" y="572" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#ff5500">BIOMECHANICS MACHINES · CABLE STATIONS · PLATE LOADED</text>
+</svg>

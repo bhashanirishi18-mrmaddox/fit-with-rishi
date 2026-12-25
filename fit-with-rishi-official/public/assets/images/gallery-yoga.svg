@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#0d0d11"/>
+  <circle cx="480" cy="210" r="210" fill="#ff5500" fill-opacity="0.18"/>
+  <rect x="0" y="400" width="960" height="200" fill="#1b1815"/>
+  <!-- Architectural Arches -->
+  <path d="M160 400 L160 220 A140 140 0 0 1 440 220 L440 400" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4"/>
+  <path d="M520 400 L520 220 A140 140 0 0 1 800 220 L800 400" fill="none" stroke="#ff5500" stroke-opacity="0.45" stroke-width="4"/>
+  <!-- Yoga Mats -->
+  <rect x="190" y="435" width="220" height="24" rx="10" fill="#ff5500" fill-opacity="0.85"/>
+  <rect x="550" y="435" width="220" height="24" rx="10" fill="#ffffff" fill-opacity="0.85"/>
+  <text x="48" y="545" font-family="system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">YOGA AND STRETCHING AREA</text>
+  <text x="48" y="572" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#ff5500">ACOUSTIC TIMBER DECK · MOBILITY CAGES · RECOVERY MATS</text>
+</svg>

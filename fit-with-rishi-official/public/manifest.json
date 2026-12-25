@@ -1,0 +1,66 @@
+{
+  "id": "/?app=fit-with-rishi",
+  "name": "Fit With Rishi — Gym Management & Member App",
+  "short_name": "Fit With Rishi",
+  "description": "Commercial Gym Management SaaS & Member Portal: Owner Dashboard, Attendance Check-In/Out, Separate Gym & PT Fees, Certified Trainers, Workout & Diet Plans, Live Chat, Gallery & Finance.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#09090b",
+  "theme_color": "#ff5500",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "categories": ["fitness", "health", "business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gym Owner Dashboard",
+      "short_name": "Owner",
+      "description": "Open Gym Owner Command Center",
+      "url": "./index.html?portal=owner",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Personal Trainer Portal",
+      "short_name": "Trainer",
+      "description": "Open Personal Trainer Workspace",
+      "url": "./index.html?portal=trainer",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Member Dashboard",
+      "short_name": "Member",
+      "description": "Open Member Personal Dashboard",
+      "url": "./index.html?portal=member",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

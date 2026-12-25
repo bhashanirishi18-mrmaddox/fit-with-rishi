@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff5500" />
+  <meta name="description" content="Fit With Rishi — Commercial Gym Management SaaS & Member App with Owner, Trainer, and Member Portals." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Fit With Rishi — Gym Management SaaS &amp; Member Portal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/preview.css" />
+</head>
+<body>
+  <!-- PORTAL 0: PUBLIC SHOWCASE & 3-ROLE AUTHENTICATION -->
+  <div id="authPortal" class="auth-portal">
+    <header class="auth-header">
+      <div class="brand-lockup">
+        <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#ff5500" />
+          <g fill="#ffffff">
+            <rect x="6" y="13" width="3" height="10" rx="1.2" />
+            <rect x="10" y="10" width="3.5" height="16" rx="1.4" />
+            <rect x="13.5" y="16" width="9" height="4" rx="1" />
+            <rect x="22.5" y="10" width="3.5" height="16" rx="1.4" />
+            <rect x="27" y="13" width="3" height="10" rx="1.2" />
+          </g>
+        </svg>
+        <div>
+          <strong>FIT WITH RISHI</strong>
+          <small>Commercial Gym SaaS &amp; Member Portal</small>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="authFullscreenBtn" class="btn btn-outline btn-sm hide-xs" title="Toggle Full-Screen Application Mode">⛶ Fullscreen</button>
+        <button type="button" id="authThemeBtn" class="btn btn-outline btn-sm">☀ Theme</button>
+        <button type="button" id="authInstallBtn" class="btn btn-primary btn-sm">⬇ Install App</button>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <section class="hero-showcase">
+        <div class="hero-banner-img">
+          <img src="./assets/images/hero-gym.svg" alt="Fit With Rishi luxury black and electric orange gym interior" />
+          <div class="hero-banner-overlay">
+            <span class="badge badge-accent" style="align-self:flex-start;margin-bottom:10px;">BLACK · WHITE · ELECTRIC ORANGE</span>
+            <h1>One Platform for Gym Owners, Personal Trainers &amp; Members.</h1>
+            <p>
+              Real-time attendance check-in/out, separate membership &amp; PT billing, verified trainer profiles,
+              custom workout &amp; diet plans, private 1-on-1 chat, financial receipts, and mobile app experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="portal-highlights" id="publicStatsGrid">
+          <div class="highlight-box">
+            <strong>₹2,500 / mo</strong>
+            <span>Base Gym Fee · 1M / 3M / 6M / 1Y Plans</span>
+          </div>
+          <div class="highlight-box">
+            <strong>3 Portals</strong>
+            <span>Owner · Personal Trainer · Member RBAC</span>
+          </div>
+          <div class="highlight-box">
+            <strong>Live App</strong>
+            <span>Installable PWA · Mobile-First Dashboard</span>
+          </div>
+        </div>
+
+        <!-- Quick Public Preview Strip -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <div>
+              <h3 class="card-title">Club Preview &amp; Public Information</h3>
+              <p class="card-sub">Explore spaces, trainer badges, and transparent monthly pricing before signing in.</p>
+            </div>
+            <button type="button" id="openPublicExplorerBtn" class="btn btn-outline btn-sm">Explore Gallery &amp; Plans ↗</button>
+          </div>
+          <div id="publicPreviewThumbs" class="grid-4" style="gap:10px;"></div>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-label="Portal Sign In">
+        <span class="badge badge-accent">SECURE ROLE-BASED PORTAL</span>
+        <h2 style="font-size:1.45rem;font-weight:900;margin-top:8px;">Sign In to Your Portal</h2>
+        <p class="card-sub">Select your role and authenticate with your Phone Number, Email, or Member ID.</p>
+
+        <div class="role-tabs" role="tablist" aria-label="Select portal role">
+          <button type="button" class="role-tab active" data-role="owner">Gym Owner</button>
+          <button type="button" class="role-tab" data-role="trainer">Trainer</button>
+          <button type="button" class="role-tab" data-role="member">Member</button>
+        </div>
+
+        <div id="authErrorBox" class="error-banner hidden"></div>
+
+        <form id="loginForm" class="form-grid" style="grid-template-columns:1fr;">
+          <div class="field">
+            <label for="loginIdentifier" id="loginIdentifierLabel">Owner Email or Phone</label>
+            <input type="text" id="loginIdentifier" required placeholder="rishi@fitwithrishi.com or 9820455110" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter your password" />
+          </div>
+          <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-lg full-width">
+            Sign In to Owner Portal →
+          </button>
+        </form>
+        <form id="otpForm" class="form-grid hidden" style="grid-template-columns:1fr;">
+          <div class="field"><label for="otpPhone">Member Mobile Number</label>
+          <input type="tel" id="otpPhone" placeholder="10-digit mobile number" autocomplete="tel" /></div>
+          <div class="field hidden" id="otpCodeField"><label for="otpCode">OTP Code</label>
+          <input type="text" id="otpCode" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" /></div>
+          <p class="card-sub" id="otpHint">Password nahi chahiye — OTP aapke registered mobile par bheja jayega.</p>
+          <button type="submit" id="otpSubmitBtn" class="btn btn-primary btn-lg full-width">Send OTP →</button>
+        </form>
+        <form id="setupForm" class="form-grid hidden" style="grid-template-columns:1fr;">
+          <h3>Owner Account Setup</h3>
+          <p class="card-sub">Pehli baar setup: apna asal owner account banao.</p>
+          <div class="field"><label>Naam</label><input id="setupName" required /></div>
+          <div class="field"><label>Mobile</label><input id="setupPhone" required /></div>
+          <div class="field"><label>Email</label><input id="setupEmail" type="email" required /></div>
+          <div class="field"><label>Password set karo</label><input id="setupPassword" type="password" required minlength="8" /></div>
+          <button class="btn btn-primary btn-lg full-width" type="submit">Owner Account Banao →</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- PORTAL 1/2/3: AUTHENTICATED SAAS DASHBOARD SHELL -->
+  <div id="appWorkspace" class="app-workspace hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#ff5500" />
+            <g fill="#ffffff">
+              <rect x="6" y="13" width="3" height="10" rx="1.2" />
+              <rect x="10" y="10" width="3.5" height="16" rx="1.4" />
+              <rect x="13.5" y="16" width="9" height="4" rx="1" />
+              <rect x="22.5" y="10" width="3.5" height="16" rx="1.4" />
+              <rect x="27" y="13" width="3" height="10" rx="1.2" />
+            </g>
+          </svg>
+          <div class="brand-text-col">
+            <strong>FIT WITH RISHI</strong>
+            <small>Gym SaaS v2.0</small>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="btn btn-ghost btn-xs mobile-menu-btn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-role-banner" id="sidebarRoleBanner">
+        <span>PORTAL</span>
+        <span>RBAC SECURED</span>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="avatar" id="sidebarUserAvatar">RB</div>
+          <div style="min-width:0;flex:1;">
+            <strong id="sidebarUserName" style="display:block;font-size:0.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">User</strong>
+            <small id="sidebarUserMeta" class="text-muted" style="font-size:0.72rem;display:block;">Role</small>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm full-width">Sign Out / Switch Portal</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button type="button" id="openSidebarBtn" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+          <button type="button" id="collapseSidebarBtn" class="desktop-collapse-btn" aria-label="Collapse or expand sidebar" title="Toggle compact sidebar">⇆</button>
+          <div class="topbar-title-block">
+            <h2 id="viewTitle">Dashboard</h2>
+            <p id="viewSubtitle">Live gym management &amp; analytics</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" id="workspaceFullscreenBtn" class="btn btn-outline btn-sm hide-xs" title="Toggle Fullscreen Mode (F11)">⛶ Fullscreen</button>
+          <button type="button" id="notifBellBtn" class="btn btn-ghost btn-icon" aria-label="Notifications" title="Notifications & Reminders">
+            🔔
+            <span id="notifBadge" class="notif-dot hidden">0</span>
+          </button>
+          <button type="button" id="workspaceThemeBtn" class="btn btn-ghost btn-icon" aria-label="Toggle theme" title="Toggle Dark/Light">☀</button>
+          <button type="button" id="workspaceInstallBtn" class="btn btn-primary btn-sm">⬇ <span class="hide-xs">Install</span> App</button>
+        </div>
+      </header>
+
+      <main id="viewContainer" class="view-container" aria-live="polite">
+        <div class="loading-banner">Loading Fit With Rishi workspace...</div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomBar" class="mobile-bottom-bar" aria-label="Mobile Navigation"></nav>
+  </div>
+
+  <!-- Notification Center Popover -->
+  <div id="notifPopover" class="notif-popover hidden" aria-label="Notifications list">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:0.94rem;">Notifications &amp; Alerts</strong>
+      <button type="button" id="markNotifReadBtn" class="btn btn-ghost btn-xs">Mark all read</button>
+    </div>
+    <div id="notifList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+
+  <!-- Generic Reusable Modal -->
+  <div id="appModal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div id="appModalPanel" class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span id="appModalKicker" class="badge badge-accent" style="margin-bottom:4px;">FIT WITH RISHI</span>
+          <h3 id="appModalTitle" style="font-size:1.15rem;font-weight:800;">Modal</h3>
+        </div>
+        <button type="button" id="appModalCloseBtn" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="appModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/components.js"></script>
+  <script defer src="./js/auth.js"></script>
+  <script defer src="./js/views/owner-dashboard.js"></script>
+  <script defer src="./js/views/attendance.js"></script>
+  <script defer src="./js/views/fees-memberships.js"></script>
+  <script defer src="./js/views/trainers.js"></script>
+  <script defer src="./js/views/gallery.js"></script>
+  <script defer src="./js/views/members.js"></script>
+  <script defer src="./js/views/member-portal.js"></script>
+  <script defer src="./js/views/workouts.js"></script>
+  <script defer src="./js/views/diets.js"></script>
+  <script defer src="./js/views/chat.js"></script>
+  <script defer src="./js/views/finance.js"></script>
+  <script defer src="./js/views/support.js"></script>
+  <script defer src="./js/app.js"></script>
+  <script defer src="./js/preview-mode.js"></script>
+</body>
+</html>

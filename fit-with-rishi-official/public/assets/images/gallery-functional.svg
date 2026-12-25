@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#09090b"/>
+  <circle cx="660" cy="180" r="220" fill="#ff5500" fill-opacity="0.22"/>
+  <polygon points="0,410 960,410 960,600 0,600" fill="#131618"/>
+  <!-- Turf Markings -->
+  <g stroke="#ffffff" stroke-opacity="0.2" stroke-width="3">
+    <line x1="120" y1="450" x2="840" y2="450"/>
+    <line x1="80" y1="490" x2="880" y2="490"/>
+  </g>
+  <!-- Prowler Sled & Battle Rope -->
+  <g transform="translate(200, 320)" fill="#1f1f27" stroke="#ff5500" stroke-width="3">
+    <rect x="0" y="90" width="160" height="22" rx="4"/>
+    <rect x="24" y="15" width="16" height="80" rx="3"/>
+    <rect x="114" y="15" width="16" height="80" rx="3"/>
+    <rect x="70" y="40" width="18" height="52" rx="3" fill="#ff5500"/>
+  </g>
+  <path d="M440 420 Q500 350 560 420 T680 420 T800 420" fill="none" stroke="#ff5500" stroke-width="8" stroke-linecap="round"/>
+  <text x="48" y="545" font-family="system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">FUNCTIONAL TRAINING ZONE</text>
+  <text x="48" y="572" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#ff5500">30M SPRINT TURF · PROWLER SLEDS · BATTLE ROPES &amp; RIG</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#0b0b0e"/>
+  <rect x="80" y="90" width="800" height="360" rx="14" fill="#141419" stroke="#ffffff" stroke-opacity="0.14"/>
+  <!-- Smart Digital Lockers -->
+  <g fill="#1c1c24" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2">
+    <rect x="120" y="130" width="110" height="280" rx="6"/>
+    <rect x="246" y="130" width="110" height="280" rx="6"/>
+    <rect x="372" y="130" width="110" height="280" rx="6"/>
+    <rect x="498" y="130" width="110" height="280" rx="6"/>
+  </g>
+  <g fill="#ff5500">
+    <rect x="206" y="245" width="10" height="36" rx="4"/>
+    <rect x="332" y="245" width="10" height="36" rx="4"/>
+    <rect x="458" y="245" width="10" height="36" rx="4"/>
+    <rect x="584" y="245" width="10" height="36" rx="4"/>
+  </g>
+  <!-- Illuminated Vanity Mirror -->
+  <rect x="650" y="135" width="180" height="210" rx="16" fill="#09090b" stroke="#ff5500" stroke-width="3"/>
+  <rect x="665" y="150" width="150" height="180" rx="10" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="48" y="545" font-family="system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">CHANGING ROOMS &amp; STEAM</text>
+  <text x="48" y="572" font-family="system-ui, sans-serif" font-weight="600" font-size="14" fill="#ff5500">RFID DIGITAL LOCKERS · EUCALYPTUS STEAM · SHOWER SUITES</text>
+</svg>
